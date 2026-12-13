@@ -1,0 +1,6 @@
+ID_Base,Categoría,Modelo Principal,Modelo,Tipo_Vehiculo,Fecha,precio_num,precio_lista_num,bono_num,ctx_precio,Estado,Modelo_URL,Archivo_Origen
+ejemplo|branda|alpha|1.6-gl,BrandA,Alpha,1.6 GL,SUV,2026-01-15,18990000,20490000,1500000,financiamiento,vigente,https://ejemplo.invalid/alpha-gl,carga_ejemplo.csv
+ejemplo|branda|alpha|2.0-ltd,BrandA,Alpha,2.0 LTD,SUV,2026-01-15,23990000,25990000,2000000,financiamiento,vigente,https://ejemplo.invalid/alpha-ltd,carga_ejemplo.csv
+ejemplo|brandb|beta|1.5-std,BrandB,Beta,1.5 STD,Hatchback,2026-01-15,12490000,13290000,800000,todo_medio,vigente,https://ejemplo.invalid/beta-std,carga_ejemplo.csv
+ejemplo|brandc|gamma|2.4-dx,BrandC,Gamma,2.4 DX,Pickup,2026-01-15,27990000,29990000,2000000,financiamiento,nuevo,https://ejemplo.invalid/gamma-dx,carga_ejemplo.csv
+ejemplo|brandc|delta|2.8-4x4,BrandC,Delta,2.8 4x4,Pickup,2026-01-15,32990000,34990000,2000000,financiamiento,vigente,https://ejemplo.invalid/delta-4x4,carga_ejemplo.csv
