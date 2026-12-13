@@ -1,12 +1,14 @@
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HelpCircle, LucideIcon } from "lucide-react";
 
 interface DataCardProps {
   title: string;
   value: string | number | React.ReactNode;
   subValue?: string | React.ReactNode;
   icon?: LucideIcon;
+  info?: string;
   trend?: {
     value: number;
     label: string;
@@ -20,6 +22,7 @@ export function DataCard({
   value,
   subValue,
   icon: Icon,
+  info,
   trend,
   className
 }: DataCardProps) {
@@ -33,6 +36,22 @@ export function DataCard({
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative z-10 gap-4">
         <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-widest text-wrap leading-tight" title={title}>
           {title}
+          {info && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`Información sobre ${title}`}
+                  className="inline-flex align-middle ml-1.5 text-muted-foreground/60 hover:text-primary transition-colors focus:outline-none"
+                >
+                  <HelpCircle className="h-3.5 w-3.5" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="top" className="max-w-xs text-xs font-normal normal-case tracking-normal p-2.5 z-50 bg-popover/95 backdrop-blur-sm border shadow-lg">
+                <p className="leading-relaxed">{info}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
         </CardTitle>
         {Icon && (
           <div className="shrink-0 p-2.5 bg-primary/10 text-primary rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300 shadow-sm">
@@ -77,9 +96,9 @@ export function DataCard({
               </span>
             )}
             {subValue && (
-              <p className="text-muted-foreground font-medium text-wrap">
+              <div className="text-muted-foreground font-medium text-wrap">
                 {subValue}
-              </p>
+              </div>
             )}
           </div>
         )}

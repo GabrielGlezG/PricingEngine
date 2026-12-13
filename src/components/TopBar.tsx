@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useLastUpdate } from '@/contexts/LastUpdateContext'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from 'next-themes'
-import { Badge } from './custom/Badge'
+import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
   DropdownMenuContent,

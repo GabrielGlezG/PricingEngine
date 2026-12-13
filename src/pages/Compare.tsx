@@ -384,10 +384,56 @@ export default function Compare() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-16 px-4 text-center">
             <Scale className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">Comienza tu comparación</h3>
-            <p className="text-muted-foreground max-w-sm mx-auto">
-              Utiliza la barra de filtros superior para buscar por marca, modelo o categoría.
+            <h3 className="text-lg font-bold font-heading mb-2">Comienza tu comparación de vehículos</h3>
+            <p className="text-muted-foreground max-w-md mx-auto text-xs sm:text-sm mb-6">
+              Selecciona marcas o segmentos en la barra de filtros superior, o prueba una de estas comparaciones sugeridas:
             </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 max-w-xl">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setFilters(f => ({ ...f, tipoVehiculo: ['Pickup'] }))}
+                className="text-xs rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary transition-all"
+              >
+                🛻 Todas las Pickups
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setFilters(f => ({ ...f, tipoVehiculo: ['SUV'] }))}
+                className="text-xs rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary transition-all"
+              >
+                🚙 Comparar SUVs
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setFilters(f => ({ ...f, tipoVehiculo: ['Hatchback'] }))}
+                className="text-xs rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary transition-all"
+              >
+                🚗 Comparar Hatchbacks
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setFilters(f => ({ ...f, brand: ['Toyota', 'Ford', 'Chevrolet'] }))}
+                className="text-xs rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary transition-all"
+              >
+                ⚔️ Toyota vs Ford vs Chevrolet
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setFilters(f => ({ ...f, tipoVehiculo: ['Camión'] }))}
+                className="text-xs rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary transition-all"
+              >
+                🚛 Camiones
+              </Button>
+            </div>
+
+
+
           </CardContent>
         </Card>
        )}
@@ -405,7 +451,7 @@ export default function Compare() {
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-border/60 bg-muted/30">
-                      <th className="text-left p-4 font-semibold text-muted-foreground uppercase text-xs tracking-wider">Característica</th>
+                      <th className="text-left p-4 font-semibold text-muted-foreground uppercase text-xs tracking-wider sticky left-0 bg-muted/95 backdrop-blur-sm z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] min-w-[150px]">Característica</th>
                       {comparisonData.map((item, index) => (
                         <th key={index} className="text-center p-4 min-w-[200px] border-l border-border/30 bg-background/50 backdrop-blur-sm">
                           <div className="flex flex-col items-center gap-2">
@@ -421,7 +467,7 @@ export default function Compare() {
                   </thead>
                   <tbody>
                     <tr className="border-b border-border">
-                      <td className="p-3 label-text">Precio Actual</td>
+                      <td className="p-3 label-text sticky left-0 bg-background/95 backdrop-blur-sm z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] font-semibold">Precio Actual</td>
                       {comparisonData.map((item, index) => (
                         <td key={index} className="p-3 text-center">
                           <span className="stat-number text-primary">
@@ -431,7 +477,7 @@ export default function Compare() {
                       ))}
                     </tr>
                     <tr className="border-b border-border">
-                      <td className="p-3 label-text">Segmento</td>
+                      <td className="p-3 label-text sticky left-0 bg-background/95 backdrop-blur-sm z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] font-semibold">Segmento</td>
                       {comparisonData.map((item, index) => (
                         <td key={index} className="p-3 text-center">
                           <Badge variant="default">{item.product.tipo_vehiculo || "Sin Categoría"}</Badge>
@@ -439,7 +485,7 @@ export default function Compare() {
                       ))}
                     </tr>
                     <tr className="border-b border-border">
-                      <td className="p-3 label-text">Precio Promedio Histórico</td>
+                      <td className="p-3 label-text sticky left-0 bg-background/95 backdrop-blur-sm z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] font-semibold">Precio Promedio Histórico</td>
                       {comparisonData.map((item, index) => (
                         <td key={index} className="p-3 text-center caption">
                           {formatPrice(item.product.avg_price || 0)}
@@ -447,7 +493,7 @@ export default function Compare() {
                       ))}
                     </tr>
                     <tr className="border-b border-border">
-                      <td className="p-3 label-text">Rango de Precios</td>
+                      <td className="p-3 label-text sticky left-0 bg-background/95 backdrop-blur-sm z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] font-semibold">Rango de Precios</td>
                       {comparisonData.map((item, index) => (
                         <td key={index} className="p-3 text-center caption">
                           {formatPrice(item.product.min_price || 0)} - {formatPrice(item.product.max_price || 0)}
@@ -652,9 +698,9 @@ export default function Compare() {
           <CardContent className="flex flex-col items-center justify-center py-16 px-4 text-center">
             <Scale className="h-12 w-12 text-muted-foreground mb-4" />
             <h3 className="text-lg font-medium mb-2">No hay modelos que coincidan</h3>
-            <p className="text-muted-foreground max-w-sm mx-auto">
+
               Intenta ajustar los filtros para encontrar vehículos.
-            </p>
+
           </CardContent>
         </Card>
       )}

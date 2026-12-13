@@ -84,15 +84,28 @@ export function DashboardFilters({
       <div className="relative z-20 flex flex-col md:flex-row items-start md:items-center gap-2 p-2 rounded-2xl transition-all duration-300 bg-gradient-to-r from-background/95 via-primary/5 to-background/95 backdrop-blur-xl border border-primary/20 shadow-lg shadow-primary/5 hover:shadow-primary/10 hover:border-primary/30">
         
         {/* Label / Icon Section */}
-        <div className="flex items-center gap-2 px-3 py-1.5 md:border-r border-border/50 md:mr-2 text-muted-foreground min-w-fit">
+        <div className="flex items-center justify-between w-full md:w-auto gap-2 px-2 md:px-3 py-1 md:py-1.5 md:border-r border-border/50 md:mr-2 text-muted-foreground min-w-fit">
           <div className="p-2 bg-primary/10 rounded-lg">
             <SlidersHorizontal className="w-4 h-4 text-primary" />
           </div>
-          <span className="font-heading font-semibold text-sm hidden md:inline-block text-foreground">Filtros</span>
+          <span className="font-heading font-semibold text-sm text-foreground">Filtros</span>
+          {hasActiveFilters && (
+            <Badge variant="default" className="text-[10px] h-4 px-1.5 rounded-full bg-primary text-primary-foreground font-semibold md:hidden">
+              {filters.tipoVehiculo.length + filters.brand.length + filters.model.length + filters.submodel.length}
+            </Badge>
+          )}
+          {hasActiveFilters && (
+            <button
+              onClick={clearFilters}
+              className="text-xs text-destructive hover:underline md:hidden font-medium ml-auto"
+            >
+              Limpiar todo
+            </button>
+          )}
         </div>
 
         {/* Filters Group - Scrollable on mobile */}
-        <div className="flex items-center gap-2 w-full overflow-x-auto pb-2 md:pb-0 scrollbar-hide mask-fade-right">
+        <div className="flex items-center gap-2 w-full overflow-x-auto pb-2 md:pb-0 scrollbar-thin scrollbar-thumb-muted/40">
           
           {/* Categoría Filter */}
           <Popover open={openStates.tipoVehiculo} onOpenChange={(open) => toggleOpen('tipoVehiculo', open)}>

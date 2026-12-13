@@ -15,16 +15,16 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }: SidebarProps) {
   const { isAdmin } = useAuth()
 
   const items = [
-    { title: 'Dashboard', url: '/', icon: BarChart3, requireAdmin: false },
-    { title: 'Cargar Datos', url: '/upload', icon: Upload, requireAdmin: true },
-    { title: 'Comparar', url: '/compare', icon: Scale, requireAdmin: false },
+    { title: 'Dashboard', url: '/dashboard', icon: BarChart3, requireAdmin: false },
     { title: 'Evolución de Precios', url: '/price-evolution', icon: TrendingUp, requireAdmin: false },
-    { title: 'Insights', url: '/destacados', icon: Lightbulb, requireAdmin: false },
+    { title: 'Comparar', url: '/compare', icon: Scale, requireAdmin: false },
+    { title: 'Oportunidades & Alertas', url: '/insights', icon: Lightbulb, requireAdmin: false },
+    { title: 'Cargar Datos', url: '/upload', icon: Upload, requireAdmin: true },
     { title: 'Admin', url: '/admin', icon: Users, requireAdmin: true },
   ]
 
   const filteredItems = items.filter(item => !item.requireAdmin || isAdmin)
-  const isActive = (path: string) => location.pathname === path
+  const isActive = (path: string) => location.pathname === path || (path === '/dashboard' && location.pathname === '/')
 
   return (
     <>

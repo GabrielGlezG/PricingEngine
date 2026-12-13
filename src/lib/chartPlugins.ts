@@ -149,6 +149,17 @@ export const brandAxisLogoPlugin: Plugin = {
                 } catch (e) {
                     // Ignore transient errors
                 }
+            } else if (failedImages.has(cacheKey)) {
+                try {
+                    ctx.save();
+                    ctx.font = '9px sans-serif';
+                    ctx.fillStyle = 'hsl(var(--muted-foreground))';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(brandName.slice(0, 7), xPos, yPos + 12);
+                    ctx.restore();
+                } catch (e) {
+                    // Ignore transient errors
+                }
             }
         });
     }
